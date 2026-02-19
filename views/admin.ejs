@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Products</title>
+</head>
+<body>
+    <h1>Manage Products</h1>
+    <a href="/admin/add-product">Add New Product</a><br><br>
+    <table border="1" style="border-collapse: collapse; width: 100%;">
+        <tr>
+            <th>ID</th>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Category</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+        <% data.forEach((p)=>{ %>
+            <tr>
+                <td><%= p.product_id %></td>
+                <td><img src="/uploads/<%= p.image.split(',')[0] %>" width="50" height="50"></td>
+                <td><%= p.product_name %></td>
+                <td><%= p.price %></td>
+                <td><%= p.stock %></td>
+                <td><%= p.category %></td>
+                <td><a href="/admin/edit/<%= p.product_id %>">Edit</a></td>
+                <td><a href="/admin/delete/<%= p.product_id %>">Delete</a></td>
+            </tr>
+        <% }); %>
+    </table>
+</body>
+</html>

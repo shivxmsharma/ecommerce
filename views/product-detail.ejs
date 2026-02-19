@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= product.product_name %>></title>
+</head>
+<body>
+    <h1><%= product.product_name %></h1>
+    <img src="/uploads/<%= product.image %>" width="400" height="400">
+    <p><strong>Price:</strong>₹<%= product.price %></p>
+    <p><strong>Description:</strong><%= product.description %></p>
+    <p><strong>Stock Available</strong><%= product.stock %></p>
+    <p><strong>Category</strong><%= product.category %></p>
+    <a href="/">Back To Home</a>
+</body>
+</html>

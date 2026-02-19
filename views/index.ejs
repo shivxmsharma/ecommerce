@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Store</title>
+</head>
+<body>
+    <h1>Products</h1>
+    <a href="/admin/add-product">Admin: Add Product</a>
+    <div style="display: flex; flex-wrap: wrap;">
+        <% products.forEach((product)=>{ %>
+            <div style="border: 1px solid #ccc; padding: 10px; margin: 10px; width: 200px;">
+                <div style="display: flex; overflow-x: auto; scroll-behavior: smooth; gap: 5px; margin-bottom: 10px;">
+                    <%
+                    const images = product.image.split(',');
+                    images.forEach((img)=>{
+                    %>
+                        <img src="/uploads/<%= img.trim() %>" style="min-width: 200px; height: 200px; object-fit: cover;" alt="<%= product.product_name %>">
+                    <% }); %>
+                </div>
+
+                <h3><%= product.product_name %></h3>
+                <p>₹<%= product.price %></p>
+                <p>Stock: <%= product.stock %></p>
+                <a href="/product/<%= product.product_id %>">View Details</a>
+            </div>
+        <% }); %>
+    </div>
+</body>
+</html>
